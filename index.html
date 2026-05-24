@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familia Burbano · Londoño · Pérez</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#FAF7F0;--dark:#1C1208;--terra:#C4622D;--green:#2D6A4F;--gold:#C4922A;--border:#E8DDD0;--muted:#7A6555}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#2C1810}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.app{min-height:100vh;position:relative}
+.header{background:var(--dark);color:#fff;padding:16px 20px 0;position:sticky;top:0;z-index:50}
+.family-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#F5E6D0;margin-bottom:2px}
+.family-sub{font-size:11px;color:#8B7355;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.nav{display:flex;gap:0;overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)}
+.nav button{padding:10px 16px;border:none;background:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s}
+.nav button.active{color:#F5E6D0;border-bottom-color:var(--terra)}
+.nav button:hover:not(.active){color:rgba(255,255,255,.8)}
+.main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:var(--dark);border-radius:16px;padding:32px 24px;margin-bottom:20px;text-align:center;background-image:radial-gradient(ellipse at 20% 50%,rgba(196,98,45,.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(45,106,79,.15) 0%,transparent 60%)}
+.hero-tree{font-size:48px;margin-bottom:12px;line-height:1}
+.hero-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#F5E6D0;margin-bottom:6px}
+.hero-sub{font-size:13px;color:#8B7355;margin-bottom:24px;font-style:italic}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px}
+.stat-n{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1}
+.stat-l{font-size:10px;color:#8B7355;margin-top:3px;line-height:1.3}
+.section-card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;border:1px solid var(--border)}
+.section-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin-bottom:14px;color:var(--dark)}
+.progress-row{display:grid;grid-template-columns:85px 1fr 20px 1fr;gap:8px;align-items:start;margin-bottom:10px}
+.prog-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.prog-before{font-size:11px;color:#aaa;line-height:1.4}
+.prog-arrow{font-size:13px;color:var(--border);text-align:center}
+.prog-after{font-size:12px;color:var(--green);font-weight:500;line-height:1.4}
+.ramas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.rama-card{border-radius:12px;padding:16px;border:1px solid}
+.rama-m{background:#EDFAF4;border-color:#5D9B6B}
+.rama-p{background:#FBF0E6;border-color:#C4922A}
+.rama-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;margin-bottom:4px}
+.rama-m .rama-title{color:#1A4D35}
+.rama-p .rama-title{color:#5C3200}
+.rama-detail{font-size:11px;line-height:1.6}
+.rama-m .rama-detail{color:#2D6A4F}
+.rama-p .rama-detail{color:#8B4513}
+.gen-block{margin-bottom:22px}
+.gen-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.gen-badge{font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:20px;color:#fff}
+.gen-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--dark)}
+.gen-era{font-size:11px;color:var(--muted);font-style:italic}
+.persons-row{display:flex;gap:10px;flex-wrap:wrap}
+.person-card{border-radius:10px;padding:10px 12px;cursor:pointer;min-width:150px;max-width:200px;transition:transform .15s,box-shadow .15s;border:1px solid}
+.person-card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.person-name{font-size:12px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.person-role{font-size:10px;opacity:.7}
+.person-detail{font-size:10px;opacity:.6;margin-top:2px;font-style:italic}
+.person-dead{font-size:9px;color:#c44;font-style:italic;margin-top:2px}
+.gen-arrow{font-size:22px;color:var(--border);margin:4px 0 4px 8px;line-height:1}
+.profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.profile-card{background:#fff;border-radius:12px;padding:16px;cursor:pointer;border:1px solid var(--border);border-top:3px solid;transition:box-shadow .15s}
+.profile-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:#fff;flex-shrink:0}
+.profile-name{font-weight:600;font-size:13px;margin-bottom:2px;margin-top:10px}
+.profile-role{font-size:11px;color:var(--muted)}
+.profile-meta{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+.profile-bio{font-size:11px;color:#666;margin-top:8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.profile-more{font-size:11px;font-weight:500;margin-top:8px}
+.timeline-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{padding:4px 12px;border-radius:20px;border:1px solid;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.timeline-list{position:relative;padding-left:30px}
+.timeline-line{position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:20px}
+.timeline-dot{position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.timeline-card{background:#fff;border-radius:10px;padding:12px 16px;border:1px solid var(--border)}
+.timeline-year{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1}
+.timeline-tag{font-size:9px;padding:2px 8px;border-radius:10px;color:#fff;font-weight:600;margin-left:8px;vertical-align:middle}
+.timeline-titulo{font-weight:600;font-size:13px;margin:6px 0 4px}
+.timeline-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 16px;z-index:200;overflow-y:auto}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:460px;margin:auto;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.modal-header{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.modal-close{border:none;background:none;font-size:24px;cursor:pointer;color:var(--muted);line-height:1;padding:4px}
+.modal-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:3px}
+.modal-role-lbl{font-size:12px;color:var(--muted)}
+.modal-body{padding:16px 20px 20px}
+.modal-meta{background:var(--cream);border-radius:10px;padding:12px;margin-bottom:14px}
+.modal-meta-row{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;align-items:flex-start;gap:6px}
+.modal-meta-row:last-child{margin-bottom:0}
+.modal-bio-title{font-weight:600;font-size:13px;margin-bottom:8px}
+.modal-bio{font-size:13px;color:#444;line-height:1.75}
+@media(max-width:500px){.ramas{grid-template-columns:1fr}.progress-row{grid-template-columns:70px 1fr 16px 1fr}.stats{gap:8px}.stat{min-width:90px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+// ══════════════════════════════════════════════
+// DATOS DE LA FAMILIA — edita aquí para actualizar
+// ══════════════════════════════════════════════
+const FAMILIA = {
+  nombre: "Familia Burbano · Londoño · Pérez",
+  lema: "De El Tambo, Nariño, al mundo",
+  gens: [
+    {
+      num: 1, label: "Tatarabuelos", era: "Fines del siglo XIX",
+      personas: [
+        { id:"bertilde", nombre:"Bertilde Burbano", pareja:"Manuel", origen:"El Tambo, Nariño", rama:"materna", rol:"Tatarabuela materna", vivo:false,
+          bio:"Originaria de El Tambo, Nariño. De su unión con Manuel nacieron Berta y Mercedes Burbano, inicio de la rama que llegaría a Pasto, Cali y al resto de Colombia. De ella viene todo." },
+        { id:"alejandro", nombre:"Alejandro Londoño", pareja:"Leonor Alba", origen:"Colombia", rama:"materna", rol:"Tatarabuelo (rama Londoño)", vivo:false,
+          bio:"Abuelos paternos de Roberto Londoño. De esta unión nació la extensa familia Londoño: Bolívar, René, Segundo, Alicia, Teodoro, Homero, Edgardo y Roberto." },
+      ]
+    },
+    {
+      num: 2, label: "Bisabuelos / Abuelos", era: "Primera mitad del siglo XX",
+      personas: [
+        { id:"berta", nombre:"Berta Burbano", origen:"El Tambo → Pasto → Cali", rama:"materna", rol:"Abuela materna", vivo:true,
+          bio:"Hija de Bertilde y Manuel. Creció en Pasto. Trabajó toda su vida para sacar adelante a sus tres hijos: primero en un banco, luego vendiendo telas. Sin estudios formales completos, fue el pilar de la familia durante décadas." },
+        { id:"mercedes", nombre:"Mercedes Burbano", pareja:"Hugo Hernández", origen:"El Tambo → Pasto", rama:"materna", rol:"Bisabuela (rama Hernández)", vivo:null,
+          bio:"Hermana de Berta Burbano. Formó familia con Hugo Hernández. De esta unión nacieron María José y Hugo Hernández Jr." },
+        { id:"roberto_l", nombre:"Roberto Londoño", pareja:"Berta Burbano", origen:"Cali", rama:"materna", rol:"Abuelo materno", vivo:false, fallecio:"~1988 — accidente aéreo",
+          bio:"Piloto. Padre de Elizabeth y Mariela. Aunque no convivió en el hogar, respondió económicamente: pagó la universidad, dejó un vehículo y fue clave en la adquisición de la casa de Los Cámbulos en Cali. Falleció en un accidente aéreo. Sus hijas lo recuerdan con profunda admiración." },
+        { id:"nabor", nombre:"Nabor Pérez", pareja:"María Solarte †", origen:"Popayán, Cauca", rama:"paterna", rol:"Abuelo paterno", vivo:null,
+          bio:"Padre de Gerardo Pérez y de sus hermanas Rubiela y Maribel. Familia radicada en Popayán, Cauca." },
+      ]
+    },
+    {
+      num: 3, label: "Generación de los padres", era: "Segunda mitad del siglo XX",
+      personas: [
+        { id:"elizabeth", nombre:"Elizabeth Londoño", nacimiento:"Sep. 1963 — Puerto Asís, Putumayo", origen:"Puerto Asís → Pasto → Cali → Mocoa → Pasto", rama:"materna", rol:"Mamá de Sebastián", vivo:true,
+          bio:"Abogada. Hija de Berta y Roberto Londoño. Estudió Derecho en Cali. Tras la muerte de Roberto asumió sola la carga del hogar: dos hijos, su madre y su hermano Francisco. Vivió más de una década en piezas arrendadas en Mocoa, viajando cada mes 12 horas por trocha para ver a sus hijos. Un sacrificio inconmensurable. Trabaja hoy en la Defensoría del Pueblo en Pasto." },
+        { id:"mariela", nombre:"Mariela Londoño", pareja:"Fernando Henao", origen:"Pasto → Cali → EE.UU.", rama:"materna", rol:"Tía materna", vivo:true,
+          bio:"Administradora de Empresas, Universidad Libre de Cali. La primera de la familia en migrar a Cali. Formó una familia estable con Fernando Henao. Actualmente vive en Estados Unidos." },
+        { id:"francisco", nombre:"Francisco Rodríguez", origen:"Pasto → Cali", rama:"materna", rol:"Tío materno (Pacho)", vivo:true,
+          bio:"Hijo de Berta y Ernesto Rodríguez. Sufrió un accidente en la infancia que derivó en discapacidad cognitiva moderada. Vive con su madre Berta en Cali." },
+        { id:"mariajose", nombre:"María José Hernández", rama:"materna", rol:"Prima de Elizabeth", vivo:null, bio:"Hija de Mercedes Burbano y Hugo Hernández." },
+        { id:"hugojr", nombre:"Hugo Hernández Jr.", rama:"materna", rol:"Primo de Elizabeth", vivo:null, bio:"Hijo de Mercedes Burbano y Hugo Hernández." },
+        { id:"gerardo", nombre:"Gerardo Pérez", origen:"Popayán → Putumayo", rama:"paterna", rol:"Papá de Sebastián", vivo:null,
+          bio:"Policía Nacional (retirado). Hijo de Nabor Pérez y María Solarte. Padre de Sebastián y Roberto Pérez. Sus hermanas son Rubiela y Maribel, radicadas en Popayán." },
+      ]
+    },
+    {
+      num: 4, label: "Tu generación", era: "Fines del siglo XX — presente",
+      personas: [
+        { id:"sebastian", nombre:"Sebastián Pérez", nacimiento:"~1990 — Colombia", origen:"Cali → Mocoa → Putumayo → Cúcuta / Cali", rama:"ambas", rol:"Guardián de este legado", vivo:true,
+          bio:"Abogado. Hijo de Elizabeth Londoño y Gerardo Pérez. Trabajó en Putumayo desde 2014 hasta 2022, siempre cerca de su mamá, consolidando el patrimonio familiar. Creador de este archivo del legado familiar para que las generaciones futuras sepan de dónde vienen y cuánto les costó llegar." },
+        { id:"roberto_p", nombre:"Roberto Pérez", origen:"Cali → Cartagena", rama:"ambas", rol:"Hermano de Sebastián", vivo:true, bio:"Vinculado a la Armada Nacional de Colombia. Hijo de Elizabeth Londoño y Gerardo Pérez." },
+        { id:"paula", nombre:"Paula Henao", origen:"Cali → EE.UU.", rama:"materna", rol:"Prima — hija de Mariela", vivo:true, bio:"Hija de Mariela Londoño y Fernando Henao." },
+        { id:"diana", nombre:"Diana Henao", origen:"Cali → EE.UU.", rama:"materna", rol:"Prima — hija de Mariela", vivo:true, bio:"Hija de Mariela Londoño y Fernando Henao." },
+        { id:"rubiela", nombre:"Rubiela Pérez", origen:"Popayán", rama:"paterna", rol:"Tía paterna", vivo:true, bio:"Hija de Nabor Pérez y María Solarte. Hermana de Gerardo Pérez." },
+        { id:"maribel", nombre:"Maribel Pérez", origen:"Popayán", rama:"paterna", rol:"Tía paterna", vivo:true, bio:"Hija de Nabor Pérez y María Solarte. Hermana de Gerardo Pérez." },
+      ]
+    }
+  ],
+  eventos: [
+    { año:1963, titulo:"Nace Elizabeth Londoño", desc:"Nace en Puerto Asís, Putumayo, quien se convertiría en abogada, madre y pilar de la familia.", tipo:"nacimiento" },
+    { año:1965, titulo:"La familia llega a Pasto", desc:"Berta lleva a sus hijos a Pasto, donde crecerán bajo el techo de Bertilde.", tipo:"migracion" },
+    { año:1970, titulo:"Accidente de Francisco", desc:"Francisco sufre una caída grave. El diagnóstico cambia la dinámica familiar para siempre.", tipo:"crisis" },
+    { año:1981, titulo:"Elizabeth termina el bachillerato", desc:"Después de un paso por colegio privado donde vivió exclusión social, se gradúa con determinación.", tipo:"logro" },
+    { año:1983, titulo:"La familia migra a Cali", desc:"Mariela abre el camino, Elizabeth la sigue. Roberto Londoño los acoge en Santa Isabel.", tipo:"migracion" },
+    { año:1988, titulo:"Fallece Roberto Londoño", desc:"El piloto muere en accidente aéreo. La familia enfrenta una grave crisis económica.", tipo:"perdida" },
+    { año:1990, titulo:"Nacen Sebastián y Roberto Pérez", desc:"Elizabeth forma familia con Gerardo Pérez. Nacen sus dos hijos.", tipo:"nacimiento" },
+    { año:1996, titulo:"Elizabeth asume sola el hogar", desc:"Separada, asume la jefatura con dos hijos, su mamá y su hermano. Sin red de apoyo económico.", tipo:"crisis" },
+    { año:1996, titulo:"Elizabeth migra a Putumayo", desc:"Para sostener el hogar en Cali se va sola a Mocoa, viajando 12 horas cada mes para ver a sus hijos.", tipo:"migracion" },
+    { año:2005, titulo:"Pérdida de María Alejandra", desc:"Elizabeth pierde un embarazo. Un duelo silencioso que cargó sola.", tipo:"perdida" },
+    { año:2014, titulo:"Sebastián llega a Putumayo", desc:"Se instala cerca de su mamá. Juntos organizan el patrimonio familiar.", tipo:"logro" },
+    { año:2020, titulo:"Elizabeth se traslada a Pasto", desc:"Gracias a una tutela de Sebastián, logra el traslado. La familia le compra un apartamento.", tipo:"logro" },
+    { año:2026, titulo:"Nace este legado", desc:"Sebastián documenta cinco generaciones para que los que vengan sepan de dónde vienen.", tipo:"logro" },
+  ]
+};
+
+// ══ COLORES ══
+const GEN_C = {
+  1:{ bg:"#F5EFE7", border:"#C4A882", badge:"#8B6040", text:"#4A2800" },
+  2:{ bg:"#EDF6F0", border:"#5D9B6B", badge:"#2D6A4F", text:"#1A4030" },
+  3:{ bg:"#EAF1F9", border:"#5B8DB8", badge:"#1A4D7C", text:"#0A2A4A" },
+  4:{ bg:"#F0EDFA", border:"#8B72C8", badge:"#4A2D8A", text:"#2A1558" },
+};
+const TIPO_COLOR = { nacimiento:"#2D6A4F", logro:"#C4622D", migracion:"#3B7DD8", crisis:"#C4922A", perdida:"#8B4513" };
+const TIPO_LABEL = { nacimiento:"Nacimiento", logro:"Logro", migracion:"Migración", crisis:"Momento difícil", perdida:"Pérdida" };
+
+function branchColor(rama) {
+  return rama === "paterna" ? "#8B4513" : rama === "ambas" ? "#5B5EA6" : "#2D6A4F";
+}
+function initials(name) {
+  return name.split(" ").slice(0,2).map(w => w[0]).join("").toUpperCase();
+}
+
+function Avatar({ name, size=40, color }) {
+  const bg = color || branchColor("materna");
+  return (
+    <div className="avatar" style={{ width:size, height:size, background:bg, fontSize:size*0.38 }}>
+      {initials(name)}
+    </div>
+  );
+}
+
+function App() {
+  const [vista, setVista] = useState("inicio");
+  const [modal, setModal] = useState(null);
+  const [filtro, setFiltro] = useState("todos");
+
+  const todos = FAMILIA.gens.flatMap(g => g.personas);
+  const eventosF = filtro === "todos" ? FAMILIA.eventos : FAMILIA.eventos.filter(e => e.tipo === filtro);
+
+  return (
+    <div className="app">
+      {/* HEADER */}
+      <div className="header">
+        <div className="family-name">🌿 {FAMILIA.nombre}</div>
+        <div className="family-sub">{FAMILIA.lema}</div>
+        <nav className="nav">
+          {[["inicio","🏠 Inicio"],["arbol","🌳 Árbol"],["perfiles","👤 Perfiles"],["historia","📜 Historia"]].map(([id,lbl]) => (
+            <button key={id} className={vista===id?"active":""} onClick={() => setVista(id)}>{lbl}</button>
+          ))}
+        </nav>
+      </div>
+
+      <div className="main">
+
+        {/* ── INICIO ── */}
+        {vista === "inicio" && (
+          <div>
+            <div className="hero">
+              <div className="hero-tree">🌳</div>
+              <h1 className="hero-title">{FAMILIA.nombre}</h1>
+              <div className="hero-sub">"{FAMILIA.lema}"</div>
+              <div className="stats">
+                {[["5","Generaciones documentadas"],[todos.length,"Personas en el árbol"],[FAMILIA.eventos.length,"Momentos históricos"],["2","Ramas familiares"]].map(([n,l]) => (
+                  <div key={l} className="stat">
+                    <div className="stat-n">{n}</div>
+                    <div className="stat-l">{l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="section-card">
+              <h2 className="section-title">📈 El progreso de la familia</h2>
+              {[
+                ["Origen","El Tambo, Nariño — un municipio","Cali · Pasto · Cúcuta · Cartagena · EE.UU."],
+                ["Educación","Sin primaria completa (Bertilde, Berta)","Abogados · Administradores · Militares"],
+                ["Vivienda","Barrio popular en Pasto","Apartamentos propios en varias ciudades"],
+                ["Economía","Vender telas para sobrevivir","Defensoría del Pueblo · Armada Nacional"],
+              ].map(([l,a,b]) => (
+                <div key={l} className="progress-row">
+                  <div className="prog-label">{l}</div>
+                  <div className="prog-before">{a}</div>
+                  <div className="prog-arrow">→</div>
+                  <div className="prog-after">{b}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="ramas">
+              <div className="rama-card rama-m">
+                <div className="rama-title">🌿 Rama Materna</div>
+                <div style={{fontSize:12,fontWeight:600,color:"#2D6A4F",marginBottom:6}}>Burbano · Londoño</div>
+                <div className="rama-detail">Origen: El Tambo, Nariño<br/>Bertilde × Manuel → Berta → Elizabeth → Sebastián</div>
+              </div>
+              <div className="rama-card rama-p">
+                <div className="rama-title">🌿 Rama Paterna</div>
+                <div style={{fontSize:12,fontWeight:600,color:"#8B4513",marginBottom:6}}>Pérez · Solarte</div>
+                <div className="rama-detail">Origen: Popayán, Cauca<br/>Nabor × María → Gerardo → Sebastián</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── ÁRBOL ── */}
+        {vista === "arbol" && (
+          <div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4}}>Árbol genealógico</h2>
+            <div style={{fontSize:12,color:"#7A6555",marginBottom:20}}>Toca cada persona para ver su historia completa</div>
+            {FAMILIA.gens.map((gen, gi) => {
+              const gc = GEN_C[gen.num] || GEN_C[4];
+              return (
+                <div key={gen.num} className="gen-block">
+                  <div className="gen-header">
+                    <span className="gen-badge" style={{background:gc.badge}}>GEN {gen.num}</span>
+                    <span className="gen-name">{gen.label}</span>
+                    <span className="gen-era">{gen.era}</span>
+                  </div>
+                  <div className="persons-row">
+                    {gen.personas.map(p => (
+                      <div key={p.id} className="person-card" style={{background:gc.bg,borderColor:gc.border}} onClick={() => setModal(p)}>
+                        <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:4}}>
+                          <Avatar name={p.nombre} size={28} color={branchColor(p.rama)} />
+                          <div>
+                            <div className="person-name" style={{color:gc.text}}>{p.nombre}</div>
+                            {p.fallecio && <div className="person-dead">✝ {p.fallecio.split("—")[0]}</div>}
+                          </div>
+                        </div>
+                        <div className="person-role" style={{color:gc.text}}>{p.rol}</div>
+                        {p.pareja && <div className="person-detail" style={{color:gc.text}}>× {p.pareja}</div>}
+                      </div>
+                    ))}
+                  </div>
+                  {gi < FAMILIA.gens.length - 1 && <div className="gen-arrow">↓</div>}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* ── PERFILES ── */}
+        {vista === "perfiles" && (
+          <div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:16}}>Perfiles familiares</h2>
+            <div className="profiles-grid">
+              {todos.map(p => {
+                const genNum = FAMILIA.gens.find(g => g.personas.some(x => x.id === p.id))?.num || 4;
+                const gc = GEN_C[genNum] || GEN_C[4];
+                return (
+                  <div key={p.id} className="profile-card" style={{borderTopColor:gc.border}} onClick={() => setModal(p)}>
+                    <Avatar name={p.nombre} size={44} color={branchColor(p.rama)} />
+                    <div className="profile-name">{p.nombre}</div>
+                    <div className="profile-role">{p.rol}</div>
+                    <div className="profile-meta">
+                      {p.nacimiento && <div>📅 {p.nacimiento}</div>}
+                      {p.origen && <div>📍 {p.origen}</div>}
+                    </div>
+                    {p.bio && <div className="profile-bio">{p.bio}</div>}
+                    <div className="profile-more" style={{color:gc.badge}}>Ver historia →</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ── HISTORIA ── */}
+        {vista === "historia" && (
+          <div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:8}}>Línea de tiempo familiar</h2>
+            <div className="timeline-filters">
+              {["todos","nacimiento","logro","migracion","crisis","perdida"].map(t => {
+                const active = filtro === t;
+                const col = TIPO_COLOR[t] || "#1C1208";
+                return (
+                  <button key={t} className="filter-btn" onClick={() => setFiltro(t)}
+                    style={{background:active?col:"#fff",color:active?"#fff":"#7A6555",borderColor:active?col:"#E8DDD0"}}>
+                    {t === "todos" ? "Todos" : TIPO_LABEL[t]}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="timeline-list">
+              <div className="timeline-line" />
+              {eventosF.map((ev, i) => (
+                <div key={i} className="timeline-item">
+                  <div className="timeline-dot" style={{background:TIPO_COLOR[ev.tipo]||"#1C1208"}} />
+                  <div className="timeline-card">
+                    <div>
+                      <span className="timeline-year" style={{color:TIPO_COLOR[ev.tipo]||"#1C1208"}}>{ev.año}</span>
+                      <span className="timeline-tag" style={{background:TIPO_COLOR[ev.tipo]||"#1C1208"}}>{TIPO_LABEL[ev.tipo]||ev.tipo}</span>
+                    </div>
+                    <div className="timeline-titulo">{ev.titulo}</div>
+                    <div className="timeline-desc">{ev.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* MODAL */}
+      {modal && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <div style={{display:"flex",alignItems:"center",gap:14}}>
+                <Avatar name={modal.nombre} size={60} color={branchColor(modal.rama)} />
+                <div>
+                  <h2 className="modal-name">{modal.nombre}</h2>
+                  <div className="modal-role-lbl">{modal.rol}</div>
+                  {modal.fallecio && <div style={{fontSize:11,color:"#c44",marginTop:3,fontStyle:"italic"}}>✝ {modal.fallecio}</div>}
+                </div>
+              </div>
+              <button className="modal-close" onClick={() => setModal(null)}>×</button>
+            </div>
+            <div className="modal-body">
+              <div className="modal-meta">
+                {modal.nacimiento && <div className="modal-meta-row">📅 <span>{modal.nacimiento}</span></div>}
+                {modal.origen && <div className="modal-meta-row">📍 <span>{modal.origen}</span></div>}
+                {modal.pareja && <div className="modal-meta-row">💍 <span>Pareja: {modal.pareja}</span></div>}
+                <div className="modal-meta-row">🌿 <span>Rama {modal.rama === "ambas" ? "materna y paterna" : modal.rama}</span></div>
+              </div>
+              {modal.bio && (
+                <div>
+                  <div className="modal-bio-title">Historia</div>
+                  <div className="modal-bio">{modal.bio}</div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
